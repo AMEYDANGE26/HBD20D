@@ -1,0 +1,334 @@
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f1c3f">
+    <title>HBD D:)</title>
+    <!-- Google Fonts for Luxury & Elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Interactive Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Background Audio Elements -->
+    <audio id="birthdayMusic" preload="metadata" loop hidden>
+        <source src="nastelbom-happy-birthday-471481.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Music Control Float Widget (Initially Hidden) -->
+    <button id="musicToggle" class="music-toggle" aria-label="Toggle Music">
+        <span class="music-icon">🎵</span>
+        <span class="music-wave">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+    </button>
+
+    <!-- LOADING SCREEN / INTRO CURTAIN -->
+    <div id="curtainOverlay" class="curtain-overlay">
+        <div class="curtain-left"></div>
+        <div class="curtain-right"></div>
+        <div class="curtain-content">
+            <div class="lock-card glass-card">
+                <div class="lock-visual">
+                    <img src="amey7.jpeg" alt="Birthday memory" class="lock-image">
+                    <div class="lock-glow"></div>
+                </div>
+                <div class="lock-panel">
+                    <div class="lock-icon">🔐</div>
+                    <p class="lock-subtitle">Enter the special password to reveal your surprise</p>
+                    <div id="unlockFeedback" class="unlock-feedback">
+                        <h4 class="unlock-feedback-title">Password entered successfully 🎉</h4>
+                        <p class="unlock-feedback-text">A special gift is waiting for you...</p>
+                    </div>
+                    <div class="lock-input-wrap">
+                        <input id="birthdayPassword" class="lock-input" type="password" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" aria-label="Birthday password">
+                    </div>
+                    <div class="lock-pad" role="group" aria-label="Password keypad">
+                        <button class="lock-key" data-value="1">1</button>
+                        <button class="lock-key" data-value="2">2</button>
+                        <button class="lock-key" data-value="3">3</button>
+                        <button class="lock-key" data-value="4">4</button>
+                        <button class="lock-key" data-value="5">5</button>
+                        <button class="lock-key" data-value="6">6</button>
+                        <button class="lock-key" data-value="7">7</button>
+                        <button class="lock-key" data-value="8">8</button>
+                        <button class="lock-key" data-value="9">9</button>
+                        <button class="lock-key lock-key-clear" data-action="clear">⌫</button>
+                        <button class="lock-key" data-value="0">0</button>
+                        <button class="lock-key lock-key-enter" data-action="enter">↵</button>
+                    </div>
+                    <div class="lock-actions">
+                        <button id="unlockBtn" class="premium-btn glow-btn lock-btn">Unlock ✨</button>
+                        <button id="resetLockBtn" class="lock-reset-btn">Reset</button>
+                    </div>
+                    <p id="lockMessage" class="lock-message"></p>
+                </div>
+            </div>
+            <div class="gift-box-container">
+                <div class="gift-box" id="giftBox">
+                    <div class="gift-lid"></div>
+                    <div class="gift-ribbon-vertical"></div>
+                    <div class="gift-ribbon-horizontal"></div>
+                    <div class="gift-body"></div>
+                </div>
+            </div>
+            <h2 class="tap-instruction">A special gift is waiting for you...</h2>
+            <button id="openSurpriseBtn" class="premium-btn glow-btn hidden">Open Surprise ✨</button>
+        </div>
+    </div>
+
+    <!-- MAIN PAGE WRAPPER (Revealed on Open) -->
+    <div id="mainContent" class="main-content hidden">
+        
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-section">
+            <div class="hero-container">
+                <div class="floating-shapes-container">
+                    <!-- Dynamic floating balloons & hearts in CSS -->
+                    <div class="balloon balloon-1">🎈</div>
+                    <div class="balloon balloon-2">🎈</div>
+                    <div class="star-decor star-1">✨</div>
+                    <div class="star-decor star-2">🌟</div>
+                </div>
+                <h1 class="hero-title animate-text">Happiest Birthdayy Dikshuu!!!❤️🎂</h1>
+                <p class="hero-highlight">Forever the <span class="hero-highlight-text">Aditi to My Bunny</span> <span class="hero-emojis">💗🥹😚</span></p>
+                <p class="hero-subtitle"><span id="typedSubtitle"></span></p>
+                <div class="scroll-down-arrow">
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTO GALLERY SECTION -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <h2 class="section-title">Captured Moments 📸</h2>
+                <p class="section-subtitle">A collection of beautiful memories with you.</p>
+                
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Photo 1 -->
+                    <div class="gallery-item item-large" data-index="1">
+                        <img src="amey1.jpeg" alt="Memory 1" onerror="handleImageError(this, 1)" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="overlay-icon">🔍</span>
+                            <p class="overlay-desc">Our Favorite Smile</p>
+                        </div>
+                    </div>
+                    <!-- Photo 2 -->
+                    <div class="gallery-item" data-index="2">
+                        <img src="amey2.jpeg" alt="Memory 2" onerror="handleImageError(this, 2)" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="overlay-icon">🔍</span>
+                            <p class="overlay-desc">Sunset Memories</p>
+                        </div>
+                    </div>
+                    <!-- Photo 3 -->
+                    <div class="gallery-item" data-index="3">
+                        <img src="amey3.jpeg" alt="Memory 3" onerror="handleImageError(this, 3)" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="overlay-icon">🔍</span>
+                            <p class="overlay-desc">celebrations</p>
+                        </div>
+                    </div>
+                    <!-- Photo 4 -->
+                    <div class="gallery-item item-medium" data-index="4">
+                        <img src="amey4.jpeg" alt="Memory 4" onerror="handleImageError(this, 4)" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="overlay-icon">🔍</span>
+                            <p class="overlay-desc">Moonlit Memories</p>
+                        </div>
+                    </div>
+                    <!-- Photo 5 -->
+                    <div class="gallery-item" data-index="5">
+                        <img src="amey5.jpeg" alt="Memory 5" onerror="handleImageError(this, 5)" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="overlay-icon">🔍</span>
+                            <p class="overlay-desc">Cherished Moments</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEMORY TIMELINE SECTION -->
+        <section id="timeline" class="section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Our Story Timeline ✨</h2>
+                <p class="section-subtitle">Chronicles of our wonderful friendship.</p>
+                
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Timeline Item 1 -->
+                    <div class="timeline-item left scroll-reveal">
+                        <div class="timeline-badge">🌱</div>
+                        <div class="timeline-card glass-card">
+                            <h3 class="timeline-card-title">Where It Began</h3>
+                            <p>Our friendship started with a dhakka you gave me, and since you're always in nashe, every moment with you has transformed into an unbreakable bond. From that chaotic beginning to now, my life became infinitely more fun, wild, and bright.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="timeline-item right scroll-reveal">
+                        <div class="timeline-badge">🤣</div>
+                        <div class="timeline-card glass-card">
+                            <h3 class="timeline-card-title">Fun Memories & Inside Jokes</h3>
+                            <p>From inside jokes that nobody else understands, every single moment spent with you is a hilarious comedy show that I never want to end.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="timeline-item left scroll-reveal">
+                        <div class="timeline-badge">✈️</div>
+                        <div class="timeline-card glass-card">
+                            <h3 class="timeline-card-title">Silly Adventures</h3>
+                            <p>Exploring new places, taking long walks, and capturing silly selfies. You are the perfect partner-in-crime.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 4 -->
+                    <div class="timeline-item right scroll-reveal">
+                        <div class="timeline-badge">💬</div>
+                        <div class="timeline-card glass-card">
+                            <h3 class="timeline-card-title">Laughing Together</h3>
+                            <p>Laughter is the shortest distance between two people, and with you, it's non-stop. Those nights where we laughed until our stomachs hurt are etched in my heart forever.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 5 -->
+                    <div class="timeline-item left scroll-reveal">
+                        <div class="timeline-badge">🤝</div>
+                        <div class="timeline-card glass-card">
+                            <h3 class="timeline-card-title">Overcoming Obstacles</h3>
+                            <p>No matter how tough life got, no matter what will happen in the future, I will always stand beside you.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 6 -->
+                    <div class="timeline-item right scroll-reveal">
+                        <div class="timeline-badge">🎂</div>
+                        <div class="timeline-card glass-card">
+                            <h3 class="timeline-card-title">Today - Your Birthday!</h3>
+                            <p>Celebrating the incredible, beautiful person you are today. I am so lucky to walk through life with you. Happy Birthday, Dikshaa!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIRTHDAY MESSAGE SECTION -->
+        <section id="message" class="section">
+            <div class="container">
+                <div class="message-card-wrapper scroll-reveal">
+                    <div class="message-card glass-card">
+                        <div class="message-sparkle">🎁</div>
+                        <h2 class="message-title">To my Aditi in real life, Dikshaa 💕</h2>
+                        <div class="message-divider"></div>
+                        <div class="message-content">
+                            <p>Dearest Dikshaa,</p>
+                            <p>Happy Birthday to the friend who makes my life infinitely brighter and filled with true joy! Today, I want to celebrate you—not just as my bestest friend, but as the friend who is truly family to me.</p>
+                            <p>Thank you for always being there for me, through every single high and every challenging low. No matter what time of day or what kind of storm I was facing, I knew I could always count on you to stand by my side, guide me with your wisdom, and lift my spirits. Your strength, kindness, and constant support have been my greatest anchor. Having someone as special as you in my life is a gift I will never take for granted. You are my confidante, my teammate, and the one person who understands me like no one else.</p>
+                            <p>As you step into another beautiful year, my only wish for you is that you receive all the love, happiness, and peace that you so freely give to everyone around you. May your days be filled with endless laughter, beautiful memories, and the success you deserve.</p>
+                            
+                        </div>
+                        <div class="message-signature">With all my love, forever & always ✨</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAKE INTERACTIVE SECTION -->
+        <section id="cake-section" class="section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Birthday Cake 🎂</h2>
+                <p class="section-subtitle">Light the candles and make a wish!</p>
+                <div class="cake-container scroll-reveal">
+                    <div class="cake">
+                        <div class="plate"></div>
+                        <div class="layer layer-bottom"></div>
+                        <div class="layer layer-middle"></div>
+                        <div class="layer layer-top"></div>
+                        <div class="icing"></div>
+                        <div class="drips">
+                            <div class="drip drip-1"></div>
+                            <div class="drip drip-2"></div>
+                            <div class="drip drip-3"></div>
+                            <div class="drip drip-4"></div>
+                            <div class="drip drip-5"></div>
+                        </div>
+                        <div class="candles-wrapper">
+                            <div class="candle candle-1">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle candle-2">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle candle-3">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle candle-4">
+                                <div class="flame"></div>
+                            </div>
+                            <div class="candle candle-5">
+                                <div class="flame"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cake-controls">
+                    <button id="blowCandleBtn" class="premium-btn glow-btn">Blow the Candles 🕯️</button>
+                    <div id="wishText" class="wish-text hidden-wish">
+                        <h3 class="wish-title">Make a wish! ✨</h3>
+                        <p class="wish-desc">Close your eyes and think of your happiest dream.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENDING SECTION -->
+        <section id="ending" class="section ending-section">
+            <div class="container scroll-reveal">
+                <div class="ending-box glass-card">
+                    <div class="ending-star-animation">🌟</div>
+                        <p class="ending-text">
+                        Thank you for being the most wonderful Person. <br>
+                        No matter what happens, I will always be there for you.
+                    </p>
+                    <h2 class="ending-final">Happy Birthday once again, Babdii. Love you! ❤️</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="container">
+                <p>Made with <span class="footer-star">✨</span> especially for <span class="footer-name">Dikshaa</span>.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- LIGHTBOX / PHOTO VIEWER MODAL -->
+    <div id="lightboxModal" class="lightbox-modal">
+        <span class="close-lightbox" id="closeLightbox">&times;</span>
+        <button class="lightbox-prev" id="prevBtn" aria-label="Previous image">&#10094;</button>
+        <div class="lightbox-content-wrapper">
+            <img class="lightbox-content" id="lightboxImg" alt="Enlarged photo">
+            <div id="lightboxCaption" class="lightbox-caption"></div>
+        </div>
+        <button class="lightbox-next" id="nextBtn" aria-label="Next image">&#10095;</button>
+    </div>
+
+    <!-- Vanilla Javascript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
